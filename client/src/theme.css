@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Light mode (default): RiseWorks-inspired purple — clean white cards
+   on a light lavender-grey base, near-black text, and a signature
+   vivid purple primary (#6C3CE9, white text at 6.1:1) with a
+   purple-to-violet gradient on primary buttons, active states and
+   Duke. A deeper violet highlight (#5a34d6) carries active tabs, tags
+   and chart lines as text on white/lavender. Profit keeps a sparing
+   deep emerald and losses a coral red, so gains and losses stay
+   instantly readable against the purple. */
+:root {
+  color-scheme: light;
+  --bg: #f6f5fb;
+  /* Slightly translucent so the animated aurora glows through the cards
+     with a soft glass feel, while staying near-opaque for readability. */
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-2: rgba(236, 233, 251, 0.82);
+  /* Aurora blob colours (light): lavender-white wash with violet pools. */
+  --aurora-1: rgba(124, 77, 255, 0.42);
+  --aurora-2: rgba(167, 139, 250, 0.46);
+  --aurora-3: rgba(196, 181, 253, 0.6);
+  --aurora-4: rgba(90, 74, 227, 0.32);
+  --aurora-5: rgba(192, 132, 252, 0.38);
+  --text: #0d0a1f;
+  --dim: #5b5470;
+  --border: #ddd8f3;
+  --accent: #6c3ce9;
+  --on-accent: #ffffff;
+  --highlight: #5a34d6;
+  --gradient-from: #7c4dff;
+  --gradient-to: #5a4ae3;
+  --accent-gradient: linear-gradient(120deg, var(--gradient-from) 0%, var(--accent) 55%, var(--gradient-to) 100%);
+  --ink: #0d0a1f;
+  --on-ink: #ffffff;
+  --win: #0b6e4f;
+  --on-win: #ffffff;
+  --loss: #bf3b30;
+  --on-loss: #ffffff;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 2px rgba(13, 10, 31, 0.05), 0 10px 28px -14px rgba(108, 60, 233, 0.35);
+  --shadow-pop: 0 10px 28px -12px rgba(108, 60, 233, 0.55);
+  --shadow-chip: 0 1px 3px rgba(13, 10, 31, 0.18);
+  --radius: 10px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* Dark mode: the same RiseWorks purple after hours — deep
+   purple-black base, purple-cast cards, white text, and the vivid
+   purple primary kept as-is (white text still 4.8:1 on the lightest
+   gradient stop) while the highlight lifts to a pale lavender
+   (#b8a9ff) so tabs, tags and chart lines read as text on the dark
+   surfaces. Toggled from the header button and persisted in
+   localStorage (see App.tsx / main.tsx). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0817;
+  --surface: rgba(23, 17, 43, 0.86);
+  --surface-2: rgba(36, 26, 66, 0.82);
+  /* Aurora blob colours (dark): deeper violet pools over purple-black. */
+  --aurora-1: rgba(124, 77, 255, 0.52);
+  --aurora-2: rgba(108, 60, 233, 0.48);
+  --aurora-3: rgba(167, 139, 250, 0.36);
+  --aurora-4: rgba(76, 29, 149, 0.65);
+  --aurora-5: rgba(147, 51, 234, 0.4);
+  --text: #ffffff;
+  --dim: #c9c2e0;
+  --border: #372a5e;
+  --accent: #7c4dff;
+  --on-accent: #ffffff;
+  --highlight: #b8a9ff;
+  --gradient-from: #7c4dff;
+  --gradient-to: #5a4ae3;
+  --accent-gradient: linear-gradient(120deg, var(--gradient-from) 0%, #6c3ce9 55%, var(--gradient-to) 100%);
+  --ink: #ffffff;
+  --on-ink: #0d0a1f;
+  --win: #4cc38a;
+  --on-win: #03130b;
+  --loss: #ff8a75;
+  --on-loss: #2b0d08;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.6), 0 12px 30px -14px rgba(0, 0, 0, 0.85);
+  --shadow-pop: 0 12px 30px -12px rgba(124, 77, 255, 0.65);
+  --shadow-chip: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Every primary-accent surface (buttons, active tabs/chips, the Duke
+   floating button and chat bubble) carries the purple-to-violet
+   gradient over its solid accent colour. */
+.bg-\[var\(--accent\)\] {
+  background-image: var(--accent-gradient);
+}
+
+body {
+  font-family: var(--font-sans);
+  /* Ambient wash: a faint lavender glow up top over the lavender-grey
+     base, like the soft purple halos on the reference site. White
+     cards lift off it with soft purple shadows so numbers stay crisp. */
+  background:
+    radial-gradient(1100px 520px at 50% -180px, rgba(124, 77, 255, 0.16), transparent 65%),
+    radial-gradient(900px 600px at 110% 110%, rgba(90, 74, 227, 0.1), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 340px);
+  background-attachment: fixed;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="dark"] body {
+  /* Same wash at night: violet glow over deep purple-black. */
+  background:
+    radial-gradient(1100px 520px at 50% -180px, rgba(124, 77, 255, 0.32), transparent 65%),
+    radial-gradient(900px 600px at 110% 110%, rgba(90, 74, 227, 0.18), transparent 60%),
+    linear-gradient(180deg, #120c26 0%, var(--bg) 340px);
+  background-attachment: fixed;
+}
+
+/* Animated aurora background, Rise-style: two oversized fixed layers of
+   soft organic purple/violet/lavender gradient pools drifting slowly
+   behind all content. Transform/opacity animation only (no blur filter,
+   the radial falloff is already soft), pointer-events none, and the
+   layers sit above the page base but below every card, so text stays
+   crisp. Browsers pause CSS animation in hidden tabs automatically. */
+/* In-app layer (the SDK root paints an opaque background over body
+   pseudo-elements, so the aurora lives inside the app instead). */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Blob centres sit inside the visible window of the oversized layer
+   (roughly 17%–83% of it), so the violet pools actually show. */
+.aurora::before {
+  background:
+    radial-gradient(32rem 24rem at 26% 24%, var(--aurora-1), transparent 70%),
+    radial-gradient(30rem 22rem at 76% 20%, var(--aurora-3), transparent 70%),
+    radial-gradient(34rem 26rem at 80% 74%, var(--aurora-2), transparent 72%),
+    radial-gradient(28rem 22rem at 22% 80%, var(--aurora-5), transparent 70%);
+  animation: aurora-drift-a 38s ease-in-out infinite alternate;
+}
+
+.aurora::after {
+  background:
+    radial-gradient(26rem 20rem at 60% 38%, var(--aurora-4), transparent 72%),
+    radial-gradient(24rem 18rem at 34% 58%, var(--aurora-2), transparent 70%),
+    radial-gradient(30rem 22rem at 54% 84%, var(--aurora-1), transparent 72%);
+  animation: aurora-drift-b 52s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes aurora-drift-a {
+  0% {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(2%, 2.5%, 0) scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(3.5%, -2%, 0) scale(1.04) rotate(-1.5deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes aurora-drift-b {
+  0% {
+    transform: translate3d(2%, 2%, 0) scale(1.05) rotate(1deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(-2.5%, -1%, 0) scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.1) rotate(0.5deg);
+    opacity: 0.8;
+  }
+}
+
+/* Respect reduced-motion: keep the soft static aurora, stop the drift. */
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before,
+  .aurora::after {
+    animation: none;
+  }
+}
+
+::selection {
+  background: rgba(124, 77, 255, 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
